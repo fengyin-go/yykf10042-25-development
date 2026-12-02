@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 部分动作（如观测更正、指定补证单核验）需要随动作提交字段值。
+    values: dict[str, Any] | None = None

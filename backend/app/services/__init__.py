@@ -13,6 +13,7 @@ from app.services.fault import FaultService
 from app.services.sparepart import SparepartService
 from app.services.weather import WeatherService
 from app.services.vessel import VesselService
+from app.services.remedy import RemedyService
 from app.services.notice import NoticeService
 from app.services.light import LightService
 from app.services.power import PowerService
@@ -35,6 +36,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "sparepart": SparepartService(),
     "weather": WeatherService(),
     "vessel": VesselService(),
+    "remedy": RemedyService(),
     "notice": NoticeService(),
     "light": LightService(),
     "power": PowerService(),

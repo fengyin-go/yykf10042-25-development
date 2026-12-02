@@ -167,12 +167,26 @@ async function submitCreate() {
 
 async function runAction(action: string, row: EntryRow) {
   errorMessage.value = ''
+  let values: Record<string, string> | undefined
+  if (action === '更正时段') {
+    const start = window.prompt('观测覆盖起始（HH:MM）', String(row['覆盖起始'] ?? '07:35'))
+    if (start === null) return
+    const end = window.prompt('观测覆盖截止（HH:MM）', String(row['覆盖截止'] ?? '08:00'))
+    if (end === null) return
+    values = { 覆盖起始: start, 覆盖截止: end }
+  } else if (action === '通行核验' || action === '重试核验') {
+    const designated = window.prompt('关联的补证受理单编号（留空按原航次已签发的单办理）',
+      String(row['补证受理单'] ?? ''))
+    if (designated === null) return
+    values = { 补证受理单: designated }
+  }
   try {
-    const result = await applyAction(meta.key, Number(row.id), action)
+    const result = await applyAction(meta.key, Number(row.id), action, values)
     if (!result.ok) throw new Error(result.message)
     await reload()
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '操作失败'
+    await reload()
   }
 }
 
